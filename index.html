@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haley Eagar — Statistics &amp; Biostatistics</title>
+  <meta name="description" content="Portfolio of Haley Eagar, an undergraduate statistics student with an emphasis in biostatistics, a chemistry minor and pre-med interests." />
+
+  <!-- Typewriter typography -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@5/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/courier-prime@5/700.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css" />
+
+  <style>
+    :root {
+      --bg: #fffcf8;          /* warm soft white */
+      --surface: #ffffff;
+      --surface-2: #fdf6ee;
+      --border: #f0e4d8;
+      --text: #3a2f2a;
+      --muted: #7a6d64;
+      --accent: #d27c5e;      /* warm terracotta */
+      --accent-dark: #b4603f;
+      --accent-soft: rgba(210, 124, 94, 0.10);
+      --lav: #ffe0cc;         /* apricot */
+      --pink: #f9d6d3;        /* blush */
+      --mint: #e1ead0;        /* sage */
+      --peach: #ffeab8;       /* butter */
+      --sky: #f6dcc8;
+      --rose: #c4646c;
+      --sagetext: #6c8648;
+      --honey: #c48a24;
+      --nav-h: 64px;
+      --radius: 6px;
+      --font-head: "Courier Prime", "Courier New", Courier, monospace;
+      --font-body: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .container { width: min(1080px, 100% - 3rem); margin-inline: auto; }
+
+    /* ---------- Sticky navbar ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(255, 252, 248, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar .container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-links > li { position: relative; }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      font-family: var(--font-head);
+      font-size: 1rem;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-link:hover,
+    .nav-link.active,
+    .has-dropdown.open > .nav-link { color: var(--text); background: var(--surface); }
+    .nav-link.active { color: var(--accent); }
+
+    .caret {
+      width: 8px; height: 8px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.25s;
+    }
+    .has-dropdown.open .caret { transform: rotate(-135deg) translateY(-1px); }
+
+    /* Dropdown */
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      min-width: 270px;
+      list-style: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.5rem;
+      box-shadow: 0 16px 40px rgba(150, 100, 70, 0.16);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, -6px);
+      transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+    }
+    /* invisible bridge so hover doesn't drop in the gap */
+    .dropdown::before {
+      content: "";
+      position: absolute;
+      top: -12px; left: 0; right: 0;
+      height: 12px;
+    }
+    .has-dropdown.open .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+    @media (hover: hover) and (min-width: 769px) {
+      .has-dropdown:hover .dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+      }
+      .has-dropdown:hover .caret { transform: rotate(-135deg) translateY(-1px); }
+      .has-dropdown:hover > .nav-link { color: var(--text); background: var(--surface); }
+    }
+    .dropdown a {
+      display: block;
+      padding: 0.65rem 0.8rem;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+    .dropdown a:hover, .dropdown a:focus-visible { background: var(--accent-soft); }
+    .dropdown .p-title {
+      display: block;
+      font-family: var(--font-head);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .dropdown .p-meta {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .dropdown .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0.4rem 0.3rem;
+    }
+    .dropdown .all-link { font-size: 0.85rem; color: var(--accent); }
+
+    /* Hamburger */
+    .menu-toggle {
+      display: none;
+      width: 40px; height: 40px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      position: relative;
+    }
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      position: absolute;
+      left: 50%;
+      width: 18px; height: 1.5px;
+      background: var(--text);
+      transition: transform 0.25s, opacity 0.2s;
+    }
+    .menu-toggle span { top: 50%; transform: translate(-50%, -50%); }
+    .menu-toggle span::before, .menu-toggle span::after { content: ""; transform: translateX(-50%); }
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+    .nav-open .menu-toggle span { background: transparent; }
+    .nav-open .menu-toggle span::before { transform: translateX(-50%) translateY(6px) rotate(45deg); }
+    .nav-open .menu-toggle span::after { transform: translateX(-50%) translateY(-6px) rotate(-45deg); }
+
+    /* ---------- Hero ---------- */
+    main { flex: 1; }
+
+    .hero {
+      padding: clamp(4rem, 12vh, 8rem) 0 clamp(3rem, 8vh, 5rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after { /* soft pastel blobs */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 22%, var(--lav) 0, transparent 32%),
+        radial-gradient(circle at 96% 68%, var(--pink) 0, transparent 28%),
+        radial-gradient(circle at 64% 88%, var(--mint) 0, transparent 26%),
+        radial-gradient(circle at 45% 10%, var(--peach) 0, transparent 20%);
+      filter: blur(24px);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .hero::before { /* faint dotted grid, a nod to plots */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#ecd9c6 1px, transparent 1px);
+      background-size: 26px 26px;
+      opacity: 0.45;
+      mask-image: radial-gradient(ellipse at 75% 40%, #000 0%, transparent 60%);
+      -webkit-mask-image: radial-gradient(ellipse at 75% 40%, #000 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero .container { z-index: 2; }
+    .hero .container { position: relative; z-index: 1; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: var(--lav);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      max-width: 16ch;
+      min-height: 2.2em;
+    }
+    .cursor {
+      display: inline-block;
+      width: 0.55ch;
+      height: 0.95em;
+      margin-left: 2px;
+      background: var(--accent);
+      vertical-align: -0.08em;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .bio {
+      margin-top: 1.75rem;
+      max-width: 60ch;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .bio strong { color: var(--text); font-weight: 500; }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.3rem;
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; box-shadow: 0 6px 18px rgba(210, 124, 94, 0.28); }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost { background: var(--surface); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+    .stats > div {
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+    }
+    .stats > div:nth-child(1) { border-top: 4px solid var(--lav); }
+    .stats > div:nth-child(2) { border-top: 4px solid var(--pink); }
+    .stats > div:nth-child(3) { border-top: 4px solid var(--mint); }
+
+    /* ---------- Sections ---------- */
+    section.block { padding: 4.5rem 0; border-top: 1px solid var(--border); }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .section-head .idx { color: var(--accent); font-size: 0.85rem; }
+    .section-head h2 { font-family: var(--font-head); font-size: 1.6rem; }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      border-top: 5px solid var(--lav);
+      box-shadow: 0 4px 14px rgba(150, 100, 70, 0.06);
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .card:nth-child(2) { border-top-color: var(--pink); }
+    .card:nth-child(3) { border-top-color: var(--mint); }
+    .card:nth-child(4) { border-top-color: var(--peach); }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(150, 100, 70, 0.14); }
+    .tags .tag:nth-child(1) { background: var(--lav); border-color: transparent; color: #9a4f2f; }
+    .tags .tag:nth-child(2) { background: var(--pink); border-color: transparent; color: #9b4a50; }
+    .tags .tag:nth-child(3) { background: var(--mint); border-color: transparent; color: #556b34; }
+    .card h3 { font-family: var(--font-head); font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+    }
+    .card.soon { background: rgba(255, 255, 255, 0.6); border-style: dashed; border-top-style: solid; }
+    .card.soon:hover { transform: none; box-shadow: 0 4px 14px rgba(150, 100, 70, 0.06); }
+    .badge {
+      align-self: flex-start;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    .card .read { font-size: 0.82rem; color: var(--accent); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+    }
+    .about-grid p { color: var(--muted); margin-bottom: 1rem; }
+    .about-grid p strong { color: var(--text); font-weight: 500; }
+    .toolkit h3 {
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .toolkit ul { list-style: none; margin-bottom: 1.5rem; }
+    .toolkit li {
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+    .toolkit li::before { content: "> "; color: var(--muted); }
+
+    /* Section colors */
+    .section-head h2 { position: relative; padding-bottom: 0.35rem; }
+    .section-head h2::after {
+      content: ""; position: absolute; left: 0; bottom: 0;
+      width: 2.5rem; height: 4px; border-radius: 4px; background: currentColor; opacity: 0.35;
+    }
+    #projects .section-head h2, #projects .idx { color: var(--rose); }
+    #about .section-head h2, #about .idx, #about .toolkit h3 { color: var(--sagetext); }
+    #experience .section-head h2, #experience .idx { color: var(--honey); }
+    #about { background: #fffaf2; }
+
+    /* Experience timeline */
+    .timeline { list-style: none; position: relative; padding-left: 1.75rem; }
+    .timeline::before {
+      content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px;
+      width: 2px; background: linear-gradient(#f2c9a8, #f3c3c0, #d6e2bd);
+    }
+    .t-item { position: relative; padding: 0 0 2rem; }
+    .t-item:last-child { padding-bottom: 0; }
+    .t-item::before {
+      content: ""; position: absolute; left: -1.75rem; top: 0.45rem;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--surface); border: 3px solid var(--accent);
+    }
+    .t-item:nth-child(2)::before { border-color: #d98a8f; }
+    .t-item:nth-child(3)::before { border-color: #9bb57a; }
+    .t-item:nth-child(4)::before { border-color: #e8a86b; }
+    .t-item:nth-child(5)::before { border-color: #d9b45a; }
+    .t-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; flex-wrap: wrap; }
+    .t-head h3 { font-family: var(--font-head); font-size: 1.1rem; }
+    .t-date { font-size: 0.8rem; color: var(--accent-dark); background: var(--accent-soft); padding: 0.1rem 0.6rem; border-radius: 999px; }
+    .t-org { font-size: 0.85rem; color: var(--muted); margin: 0.15rem 0 0.4rem; }
+    .t-item p { font-size: 0.9rem; color: var(--muted); max-width: 70ch; }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: linear-gradient(135deg, #fff0e4 0%, #fde6e2 55%, #f3f1e0 100%);
+      padding: 3rem 0 2rem;
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+    }
+    .footer h2 { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .footer p { color: var(--muted); font-size: 0.9rem; }
+    .footer a.email { color: var(--accent); }
+    .contact-extra { margin-top: 0.3rem; }
+    .footer a.email:hover { text-decoration: underline; }
+    .social { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .social a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.7rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.75);
+      font-family: var(--font-head);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .social a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .social svg { width: 18px; height: 18px; fill: currentColor; }
+    .footer-bottom {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0; right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.75rem 1.5rem 1.25rem;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        max-height: calc(100vh - var(--nav-h));
+        overflow-y: auto;
+        transform: translateY(-8px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+      }
+      .nav-open .nav-links { opacity: 1; visibility: visible; transform: none; }
+
+      .nav-link {
+        width: 100%;
+        justify-content: space-between;
+        padding: 0.9rem 0.25rem;
+        font-size: 1.05rem;
+        border-radius: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-link:hover,
+      .has-dropdown.open > .nav-link { background: none; }
+
+      .dropdown {
+        position: static;
+        transform: none;
+        min-width: 0;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--accent);
+        border-radius: 0;
+        margin: 0.25rem 0 0.5rem 0.25rem;
+        padding: 0 0 0 0.5rem;
+        background: transparent;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 1;
+        visibility: visible;
+        transition: max-height 0.3s ease;
+      }
+      .dropdown::before { display: none; }
+      .has-dropdown.open .dropdown { max-height: 420px; transform: none; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .stats { gap: 1.75rem; }
+      .footer-top { align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <header class="navbar" id="navbar">
+    <nav class="container" aria-label="Main">
+      <a href="#home" class="brand">H.Eagar<span>_</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+
+        <li class="has-dropdown" id="projectsMenu">
+          <button class="nav-link" id="projectsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="projectsDropdown">
+            Projects <i class="caret" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown" id="projectsDropdown" role="menu">
+            <li role="none">
+              <a role="menuitem" href="#proj-biostat">
+                <span class="p-title">Statistics in Medicine</span>
+                <span class="p-meta">Coming soon · Biostatistics · R</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="menuitem" href="#proj-r">
+                <span class="p-title">Data Analysis in R</span>
+                <span class="p-meta">Coming soon · tidyverse · ggplot2</span>
+              </a>
+            </li>
+            <li role="none">
+              <a role="menuitem" href="#proj-chem">
+                <span class="p-title">Chemistry &amp; Data</span>
+                <span class="p-meta">Coming soon · Python · Lab data</span>
+              </a>
+            </li>
+            <li role="none" class="divider" aria-hidden="true"></li>
+            <li role="none"><a role="menuitem" href="#projects" class="all-link">View all projects →</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#about" class="nav-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="home">
+      <div class="container">
+        <span class="eyebrow">Statistics · Biostatistics · Pre-Med</span>
+        <h1><span id="typed">Using data to make medicine better.</span><span class="cursor" aria-hidden="true"></span></h1>
+        <p class="bio">
+          I'm <strong>Haley Eagar</strong>, a <strong>statistics</strong> student at
+          <strong>Brigham Young University</strong> with an emphasis in <strong>biostatistics</strong> and a minor in
+          <strong>chemistry</strong>. As a pre-medical undergraduate student, I'm drawn to the place where
+          numbers meet patient care: how careful analysis can lead to better research, clearer evidence and
+          better decisions in medicine.
+        </p>
+
+        <div class="cta-row">
+          <a href="#projects" class="btn btn-primary">See my work →</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section class="block" id="projects">
+      <div class="container">
+        <div class="section-head"><span class="idx">01.</span><h2>Selected Projects</h2></div>
+        <div class="project-grid">
+          <!--
+            ✏️ TO ADD A PROJECT: copy this card, paste it at the top of the grid,
+            and fill in the title, description, tags and link. Delete a "coming soon"
+            card when you replace it. Add a matching link in the Projects dropdown too.
+
+          <a class="card" href="https://github.com/haleyeagar/your-project" target="_blank" rel="noopener noreferrer">
+            <h3>Project Title</h3>
+            <p>One or two sentences on the question, the data and what you found.</p>
+            <div class="tags"><span class="tag">R</span><span class="tag">tidyverse</span><span class="tag">Biostatistics</span></div>
+            <span class="read">View project →</span>
+          </a>
+          -->
+
+          <div class="card soon" id="proj-biostat">
+            <span class="badge">Coming soon</span>
+            <h3>Statistics in Medicine</h3>
+            <p>A biostatistics project exploring health data, with a focus on clear, careful analysis that could inform patient care.</p>
+            <div class="tags"><span class="tag">R</span><span class="tag">Biostatistics</span><span class="tag">Health data</span></div>
+          </div>
+          <div class="card soon" id="proj-r">
+            <span class="badge">Coming soon</span>
+            <h3>Data Analysis in R</h3>
+            <p>Cleaning, modeling and visualizing real-world data with the tidyverse, from raw files to a polished report.</p>
+            <div class="tags"><span class="tag">R</span><span class="tag">tidyverse</span><span class="tag">ggplot2</span></div>
+          </div>
+          <div class="card soon" id="proj-chem">
+            <span class="badge">Coming soon</span>
+            <h3>Chemistry &amp; Data</h3>
+            <p>Bringing statistics into the chemistry lab: analyzing experimental measurements and quantifying uncertainty.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Chemistry</span><span class="tag">Lab data</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="block" id="about">
+      <div class="container">
+        <div class="section-head"><span class="idx">02.</span><h2>About</h2></div>
+        <div class="about-grid">
+          <div>
+            <p>I'm an undergraduate at <strong>Brigham Young University</strong>, majoring in <strong>statistics</strong>
+              with an emphasis in <strong>biostatistics</strong> and a minor in <strong>chemistry</strong>, on track to graduate in
+              <strong>December 2028</strong>. I'm also on the <strong>pre-med</strong> path, and I'm most excited by
+              how statistics shapes medicine, from clinical research to the evidence that guides patient care.</p>
+            <p>I work as an undergraduate research assistant in two BYU labs, I've provided direct patient care
+              as a psychiatric technician, and I've used data to streamline operations as a regional trainer. I'm eager to
+              keep growing through research, internships and hands-on projects.</p>
+            <p>Outside of school, I've been happily married since 2025, and I love baking, knitting,
+              puzzles and all kinds of crafting.</p>
+          </div>
+          <div class="toolkit">
+            <h3>Toolkit</h3>
+            <ul>
+              <li>R</li>
+              <li>tidyverse</li>
+              <li>Python</li>
+            </ul>
+            <h3>Lab Skills</h3>
+            <ul>
+              <li>Mass spectrometry &amp; data analysis</li>
+              <li>PCR &amp; gel electrophoresis</li>
+              <li>Sample preparation &amp; purification</li>
+            </ul>
+            <h3>Studying</h3>
+            <ul>
+              <li>Brigham Young University</li>
+              <li>B.S. Statistics, Biostatistics emphasis</li>
+              <li>Minor in Chemistry</li>
+              <li>Pre-Med · Graduating Dec 2028</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== Experience ===== -->
+    <section class="block" id="experience">
+      <div class="container">
+        <div class="section-head"><span class="idx">03.</span><h2>Experience</h2></div>
+        <ol class="timeline">
+          <li class="t-item">
+            <div class="t-head"><h3>Undergraduate Research Assistant</h3><span class="t-date">Apr 2026 – Present</span></div>
+            <div class="t-org">Jeffery Barrow Lab · BYU Department of Cell Biology &amp; Physiology</div>
+            <p>Acquired and analyzed DNA samples from dozens of chickens using molecular biology techniques.</p>
+          </li>
+          <li class="t-item">
+            <div class="t-head"><h3>Undergraduate Research Assistant</h3><span class="t-date">Jan 2026 – Present</span></div>
+            <div class="t-org">Kenneth W. Lee Lab · BYU Department of Chemistry &amp; Biochemistry</div>
+            <p>Developed SOPs and procedures for new experiments quantifying the structures and interactions of insulin and lipids across several dozen samples.</p>
+          </li>
+          <li class="t-item">
+            <div class="t-head"><h3>Psychiatric Technician</h3><span class="t-date">Aug 2025 – Jun 2026</span></div>
+            <div class="t-org">Utah State Hospital · Provo, UT</div>
+            <p>Provided direct patient care and therapeutic support for patients ages 6–14 under a treatment team, led weekly group activities to practice therapy and social skills, and trained new employees.</p>
+          </li>
+          <li class="t-item">
+            <div class="t-head"><h3>Regional Trainer</h3><span class="t-date">Aug 2023 – Jun 2025</span></div>
+            <div class="t-org">Crumbl · Waltham, MA</div>
+            <p>Hired and trained leadership and hourly staff across two locations, and set up a data-collection system that reduced waste and cut production time from 6 days to 4.</p>
+          </li>
+          <li class="t-item">
+            <div class="t-head"><h3>Full-Time Service Missionary</h3><span class="t-date">May 2024 – Apr 2025</span></div>
+            <div class="t-org">The Church of Jesus Christ of Latter-day Saints · Boston, MA</div>
+            <p>Served the local community daily, including low-income and diverse populations, through art classes, religious support and peer counseling.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Contact footer ===== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h2>Let's work together.</h2>
+          <p>Open to research opportunities, internships and collaborations — <a class="email" href="mailto:haleyeagar@gmail.com">haleyeagar@gmail.com</a></p>
+          <p class="contact-extra">
+            <a class="email" href="mailto:heagar22@byu.edu">heagar22@byu.edu</a> · <a class="email" href="tel:+16178933974">(617) 893-3974</a>
+          </p>
+        </div>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/haley-c-eagar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/haleyeagar" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Haley Eagar</span>
+        <span>Built with HTML, CSS &amp; a little bit of yarn.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const menuToggle = document.getElementById('menuToggle');
+      const projectsMenu = document.getElementById('projectsMenu');
+      const projectsBtn = document.getElementById('projectsBtn');
+      const navLinks = document.querySelectorAll('.nav-links a');
+
+      // Mobile hamburger
+      menuToggle.addEventListener('click', () => {
+        const open = body.classList.toggle('nav-open');
+        menuToggle.setAttribute('aria-expanded', open);
+        menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        if (!open) closeDropdown();
+      });
+
+      // Projects dropdown: click/tap toggle (hover handled in CSS on desktop)
+      function closeDropdown() {
+        projectsMenu.classList.remove('open');
+        projectsBtn.setAttribute('aria-expanded', 'false');
+      }
+      projectsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = projectsMenu.classList.toggle('open');
+        projectsBtn.setAttribute('aria-expanded', open);
+      });
+      document.addEventListener('click', (e) => {
+        if (!projectsMenu.contains(e.target)) closeDropdown();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDropdown();
+          body.classList.remove('nav-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Close mobile menu after choosing a link
+      navLinks.forEach(link => link.addEventListener('click', () => {
+        body.classList.remove('nav-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        closeDropdown();
+      }));
+
+      // Highlight active tab while scrolling
+      const sections = [
+        { id: 'home', link: document.querySelector('.nav-link[href="#home"]') },
+        { id: 'projects', link: projectsBtn },
+        { id: 'about', link: document.querySelector('.nav-link[href="#about"]') }
+      ];
+      function setActive() {
+        const y = window.scrollY + window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach(s => {
+          const el = document.getElementById(s.id);
+          if (el && el.offsetTop <= y) current = s;
+        });
+        sections.forEach(s => s.link.classList.toggle('active', s === current));
+      }
+      window.addEventListener('scroll', setActive, { passive: true });
+      setActive();
+
+      // Typewriter effect for the headline
+      const typed = document.getElementById('typed');
+      const text = typed.textContent;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) {
+        typed.textContent = '';
+        let i = 0;
+        (function type() {
+          if (i <= text.length) {
+            typed.textContent = text.slice(0, i++);
+            setTimeout(type, 45 + Math.random() * 40);
+          }
+        })();
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
